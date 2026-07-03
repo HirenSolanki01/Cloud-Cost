@@ -47,6 +47,20 @@ http://127.0.0.1:8021/index.html
 8. Export recommendations to demonstrate workflow handoff.
 9. Close with the Recommendation Model and Real-Life Workflow sections.
 
+## 🎥 Project Demo
+
+This video demonstrates:
+
+- Dashboard Overview
+- Cost Analysis
+- Team & Priority Filters
+- Optimization Recommendations
+- Cost Anomalies
+- CSV Export
+
+📹 Demo Video:
+https://drive.google.com/file/d/1BdIPEcGcPnAhAoCgFZsY7rO-LPvawGA4/view?usp=sharing
+
 ## How It Works Today
 
 The MVP runs entirely in the browser:
