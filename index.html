@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cloud Cost Intelligence</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Growing SaaS Company</p>
+        <h1>Cloud Cost Intelligence</h1>
+      </div>
+      <div class="toolbar" aria-label="Dashboard controls">
+        <label for="teamFilter">
+          Team
+          <select id="teamFilter">
+            <option value="all">All teams</option>
+          </select>
+        </label>
+        <label for="priorityFilter">
+          Priority
+          <select id="priorityFilter">
+            <option value="all">All priorities</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-grid" aria-label="Cost summary">
+        <article class="summary-panel main-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Current month forecast</p>
+              <h2 id="forecastCost">$0</h2>
+            </div>
+            <span id="costTrend" class="trend"></span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="spendChart" height="180" aria-label="Monthly cloud spend chart"></canvas>
+          </div>
+        </article>
+
+        <article class="summary-panel">
+          <p class="eyebrow">Savings identified</p>
+          <h2 id="savingsTotal">$0</h2>
+          <p class="metric-note">Monthly run-rate savings from rightsizing, idle cleanup, storage lifecycle, and commitments.</p>
+        </article>
+
+        <article class="summary-panel">
+          <p class="eyebrow">Optimization score</p>
+          <h2 id="optimizationScore">0</h2>
+          <p class="metric-note">Weighted by waste exposure, anomaly risk, coverage, and recommendation readiness.</p>
+        </article>
+      </section>
+
+      <section class="workbench">
+        <aside class="left-rail" aria-label="Cloud spend breakdown">
+          <div class="section-title">
+            <h2>Spend Breakdown</h2>
+            <span id="serviceCount"></span>
+          </div>
+          <div id="serviceBreakdown" class="service-list"></div>
+        </aside>
+
+        <section class="insights" aria-label="Actionable recommendations">
+          <div class="section-title">
+            <div>
+              <h2>Recommended Actions</h2>
+              <p>Ranked by savings, confidence, owner clarity, and implementation effort.</p>
+            </div>
+            <button id="exportButton" class="icon-button" title="Download recommendations" aria-label="Download recommendations">
+              <span aria-hidden="true">&darr;</span>
+            </button>
+          </div>
+          <div id="recommendations" class="recommendation-list"></div>
+        </section>
+      </section>
+
+      <section class="decision-grid" aria-label="Recommendation model and operating workflow">
+        <article class="summary-panel">
+          <div class="section-title">
+            <h2>Recommendation Model</h2>
+            <span class="badge">Explainable</span>
+          </div>
+          <div class="model-list">
+            <div>
+              <strong>Impact</strong>
+              <span>Monthly savings potential from waste, commitments, and usage changes.</span>
+            </div>
+            <div>
+              <strong>Confidence</strong>
+              <span>Data completeness, usage consistency, and operational risk.</span>
+            </div>
+            <div>
+              <strong>Owner clarity</strong>
+              <span>Team mapping from tags, accounts, services, and cost centers.</span>
+            </div>
+            <div>
+              <strong>Effort</strong>
+              <span>Estimated implementation complexity and rollback risk.</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="summary-panel">
+          <div class="section-title">
+            <h2>Real-Life Workflow</h2>
+            <span class="badge">Production</span>
+          </div>
+          <div class="workflow-steps">
+            <div>
+              <span>1</span>
+              <p>Ingest billing exports, utilization metrics, tags, and account ownership.</p>
+            </div>
+            <div>
+              <span>2</span>
+              <p>Normalize costs by service, team, product, environment, and resource.</p>
+            </div>
+            <div>
+              <span>3</span>
+              <p>Detect waste, anomalies, idle resources, and commitment opportunities.</p>
+            </div>
+            <div>
+              <span>4</span>
+              <p>Push ranked actions to dashboards, CSV exports, tickets, or BI tools.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="lower-grid">
+        <article class="summary-panel">
+          <div class="section-title">
+            <h2>Cost Anomalies</h2>
+            <span class="badge amber">Watchlist</span>
+          </div>
+          <div id="anomalyList" class="compact-list"></div>
+        </article>
+
+        <article class="summary-panel">
+          <div class="section-title">
+            <h2>API Preview</h2>
+            <span class="badge">MVP</span>
+          </div>
+          <pre id="apiPreview" class="api-preview"></pre>
+        </article>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
